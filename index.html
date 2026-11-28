@@ -104,7 +104,7 @@
             border: 3px solid var(--secondary-color);
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-                /* CSS Masonry Layout */
+        /* CSS Masonry Layout */
 .masonry-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -117,6 +117,18 @@
     display: block;
     width: 100%;
     margin-bottom: 0; /* Jarak antar baris sudah ditangani oleh 'gap' di atas */
+}
+
+/* Responsivitas untuk layar ponsel kecil (Handphone) */
+@media (max-width: 992px) {
+    .masonry-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 576px) {
+    .masonry-grid {
+        grid-template-columns: 1fr;
+    }
 }
 		 .card-info {
             border: none;
@@ -277,25 +289,13 @@
             padding: 20px 0;
             margin-top: 50px;
         }
-		/* Responsivitas untuk layar ponsel kecil (Handphone) */
-@media (max-width: 992px) {
-    .masonry-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media (max-width: 576px) {
-    .masonry-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
     </style>
 </head>
 <body>
     <!-- NAVBAR RESPONSIF DENGAN DROPDOWN -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-idi sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-idi sticky-top" id="mainNavbarUtama">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html"><img id="logo" src="https://lh3.googleusercontent.com/d/1o_mDEAegaq8u7vXB6q8wSxa3nShI7T5C?authuser=1/view" style="width: 40px; height: 40px;"> IDI BATAM</a>
+            <a class="navbar-brand fw-bold" id="navbarBrandUtama" href="index.html"><img id="logo" src="https://lh3.googleusercontent.com/d/1o_mDEAegaq8u7vXB6q8wSxa3nShI7T5C?authuser=1/view" style="width: 40px; height: 40px;"><span id="navbarBrandTeks">IDI CABANG</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -359,7 +359,7 @@
 
     <!-- HERO HEADER -->
     <!-- HERO SECTION DENGAN LOGO RESPONSIF (MOBILE DI ATAS, DESKTOP DI SAMPING) -->
-<header class="hero-section py-5 mb-4 text-white" style="background: linear-gradient(135deg, #0b6623 0%, #064015 100%);">
+<header id="mainHeroSection" class="hero-section py-5 mb-4 text-white" style="background: linear-gradient(135deg, #0b6623 0%, #064015 100%);">
     <div class="container">
         <!-- Menggunakan Flexbox: Kolom vertikal pada mobile, Baris horizontal pada desktop (md) -->
         <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-4">
@@ -375,10 +375,10 @@
             
             <!-- 2. Kontainer Teks Utama: Otomatis di bawah logo (order-2) pada mobile -->
             <div class="hero-text-box order-2 text-center text-md-start">
-                <h2 class="display-6 fw-bold mb-1" style="letter-spacing: 0.5px;">
+                <h2 class="display-6 fw-bold mb-1" style="letter-spacing: 0.5px;" id="heroJudulTeks">
                     IKATAN DOKTER INDONESIA
                 </h2>
-                <p class="lead mb-0 text-white-50 fw-normal" style="font-size: 1.1rem;">
+                <p class="lead mb-0 text-white-50 fw-normal" style="font-size: 1.1rem;" id="heroSubjudulTeks">
                     Profesional, Integritas, dan Mengabdi untuk Masyarakat
                 </p>
             </div>
