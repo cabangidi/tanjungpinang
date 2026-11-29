@@ -7,9 +7,9 @@
     <meta name="description" content="">
     <meta name="author" content="Abdul Gamal">
     <meta name="generator" content="Gml Project 1.0">
-    <meta name="title" content="IDI BATAM"/>
+    <meta name="title" content="IDI TANJUNG PINANG"/>
 	<meta name="description" content="Alamat: Ruko Trafalgar No. 11, Taman Dutamas, Batam, Telp./Fax. (0778) 468808" />
-    <title>IDI BATAM</title>
+    <title>IDI TANJUNG PINANG</title>
     <link rel='icon' id='icon'/>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -27,20 +27,7 @@
             background-color: var(--light-bg);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        .bg-idi {
-            background-color: #0b6623 !important; /* Hijau Medis IDI */
-        }
-        .text-idi {
-            color: #0b6623 !important;
-        }
-        .btn-idi {
-            background-color: #0b6623;
-            color: white;
-        }
-        .btn-idi:hover {
-            background-color: #084d1a;
-            color: white;
-        }
+        
         .navbar {
             background-color: var(--primary-color) !important;
 			z-index: 1050;
@@ -392,7 +379,7 @@
         <!-- SECTION 1: KATA PENGANTAR (col-md-6) & APPLICATION DRAWER (col-md-6) -->
         <section class="row g-4 mb-5">
             <!-- Kata Pengantar Ketua -->
-            <div class="col-md-6">
+            <div class="col-md-6" id="boxColKataPengantar">
                 <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
                     <div class="card-body">
 <!-- KATA PENGANTAR BRANDING RESPONSIF (MOBILE DI ATAS, DESKTOP DI SAMPING) -->
@@ -400,7 +387,7 @@
     
     <!-- 1. FOTO KETUA: Otomatis di atas pada mobile, otomatis ada margin-bottom (mb-3) sebelum mendeteksi desktop (mb-md-0) -->
     <div class="rounded-circle bg-secondary-subtle p-1 mb-3 mb-md-0 me-0 me-md-3 shadow-sm" style="width: 80px; height: 80px; overflow: hidden; flex-shrink: 0;">
-        <img src="https://lh3.googleusercontent.com/d/18tKXLBmljI-G1z_-76EPWwVMZnTMStBe" 
+        <img id="ketuaFotoImg" src="https://lh3.googleusercontent.com/d/18tKXLBmljI-G1z_-76EPWwVMZnTMStBe" 
              alt="Foto Ketua IDI Batam" 
              class="rounded-circle img-fluid" 
              style="width: 100%; height: 100%; object-fit: cover;">
@@ -408,27 +395,27 @@
     
     <!-- 2. TEKS JABATAN: Otomatis berpusat di tengah pada mobile, rata kiri di desktop -->
     <div>
-        <h5 class="card-title fw-bold mb-0 text-success" style="font-size: 1.2rem;">Kata Pengantar</h5>
-        <p class="text-muted small mb-0 fw-semibold">Ketua IDI Cabang Kota Batam</p>
+        <h5 class="card-title text-idi fw-bold mb-0" style="font-size: 1.2rem;">Kata Pengantar</h5>
+
+        <p id="ketuaJabatanTeks" class="text-muted small mb-0 fw-semibold">Ketua IDI Cabang Kota Batam</p>
     </div>
 
 </div>
 
 
-                        <p class="card-text text-muted justify-content-center" style="text-align: justify; line-height: 1.7;">
-                            "Selamat datang di portal resmi IDI Cabang Batam. Melalui platform digital ini, kami berkomitmen untuk meningkatkan efisiensi layanan administrasi profesi bagi seluruh sejawat dokter, serta menyajikan transparansi informasi kesehatan, edukasi medis berkelanjutan berkelanjutan (CPD), demi pengabdian kesehatan masyarakat Batam yang lebih prima."
+                        <p id="ketuaSambutanTeks" class="card-text text-muted" style="text-align: justify; line-height: 1.7; white-space: pre-line;">............
                         </p>
                         <hr class="text-muted opacity-25 my-3">
-                        <p class="fw-semibold text-success mb-0">dr. Dino G Prihadianto, SpOG M,Kes, SH, MH, FMAS, FAGS, FISOG</p>
+                        <p id="ketuaNamaTeks" class="fw-semibold text-idi mb-0">dr..............</p>
                     </div>
                 </div>
             </div>
 
             <!-- Application Drawer -->
-            <div class="col-md-6">
+            <div class="col-md-6" id="boxColLayananDrawer">
                 <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
                     <div class="card-body">
-                        <h5 class="fw-bold mb-4"><i class="bi bi-grid-3x3-gap-fill text-success me-2"></i>Layanan Cepat (Drawer)</h5>
+                        <h5 class="fw-bold mb-4"><i class="bi bi-grid-3x3-gap-fill text-idi me-2"></i>Layanan Cepat (Drawer)</h5>
                         
 <!-- Wadah Grid untuk Kartu Ikon Menu Dinamis MySQL -->
 <div class="row g-2" id="drawerMenuContainer" align="center" style="overflow-x:auto;height:300px">
@@ -479,7 +466,7 @@
 <div class="modal fade" id="secondAdminModal" data-bs-backdrop="false" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
     <div class="modal-dialog modal-dialog-centered modal-fullscreen"> 
         <div class="modal-content shadow-lg border-0 rounded-4">
-            <div class="modal-header bg-success text-white py-3 rounded-top-4">
+            <div class="modal-header bg-idi text-white py-3 rounded-top-4">
                 <h5 class="modal-title fw-bold" id="secondModalTitle"><i class="bi bi-folder2-open me-2"></i>Detail Modul</h5>
                 <button type="button" class="btn-close btn-close-white" id="tutupmodal2" data-bs-dismiss="modal" aria-label="Close" data-bs-toggle="modal" href="#generalFullscreenModal"></button>
             </div>
@@ -539,19 +526,26 @@
                         <div id="errorAlertContainer"></div>
 
                         <form id="formSimulasiLogin">
-                            <div class="mb-3">
-                                <label for="inputWA" class="form-label fw-semibold text-secondary">Nomor WhatsApp</label>
-						   <div class="input-group">
-                                <span class="input-group-text bg-light fw-bold text-secondary">+62</span>
-                                <input type="tel" class="form-control" id="inputWA" placeholder="811000000" pattern="[0-9]+" required>
-                           </div>
-                            </div>
-                            <div class="mb-4">
-                                <label for="inputPassword" class="form-label fw-semibold text-secondary">Kata Sandi</label>
-                                <input type="password" class="form-control" id="inputPassword" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
-                            </div>
-                            <button type="submit" class="btn btn-idi w-100 py-2 fw-bold">Login</button>
-                        </form>
+    <div class="mb-3">
+        <label for="inputWA" class="form-label fw-semibold text-secondary">Nomor WhatsApp</label>
+        <div class="input-group">
+            <span class="input-group-text bg-light fw-bold text-secondary">+62</span>
+            <input type="tel" class="form-control" id="inputWA" placeholder="811000000" pattern="[0-9]+" required>
+        </div>
+    </div>
+    <div class="mb-4">
+        <label for="inputPassword" class="form-label fw-semibold text-secondary">Kata Sandi</label>
+        <div class="input-group">
+            <input type="password" class="form-control" id="inputPassword" placeholder="******" required>
+            <button class="btn btn-outline-secondary" type="button" title="Lihat/Sembunyikan Sandi"
+                    onclick="const p = document.getElementById('inputPassword'); const ic = this.querySelector('i'); if (p.type === 'password') { p.type = 'text'; ic.classList.replace('bi-eye', 'bi-eye-slash'); } else { p.type = 'password'; ic.classList.replace('bi-eye-slash', 'bi-eye'); }">
+                <i class="bi bi-eye"></i>
+            </button>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-idi w-100 py-2 fw-bold">Login</button>
+</form>
+
                     </div>
 <!-- Tab Pane: REGISTRASI -->
 <div class="tab-pane fade" id="register-pane" role="tabpanel" aria-labelledby="register-tab">
