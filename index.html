@@ -91,40 +91,26 @@
             border: 3px solid var(--secondary-color);
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-
-/* CSS Horizontal 3-Column Masonry */
-.masonry-grid {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 1.5rem;
-    width: 100%;
-}
-
-.masonry-col {
-    flex: 1 1 0%;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
 .masonry-item {
-    display: block;
+    display: inline-block;
     width: 100%;
-    margin-bottom: 0;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
 }
 
+/* Responsif Tablet (2 Kolom) */
 @media (max-width: 992px) {
-    .masonry-grid { flex-wrap: wrap; }
-    .masonry-col { flex: 1 1 calc(50% - 0.75rem); }
+    .masonry-grid {
+        column-count: 2;
+    }
 }
 
-@media (max-width: 576px) {
-    .masonry-col { flex: 1 1 100%; }
+/* Responsif Handphone (1 Kolom) */
+@media (max-width: 767px) {
+    .masonry-grid {
+        column-count: 1;
+    }
 }
-
-
 
 		 .card-info {
             border: none;
