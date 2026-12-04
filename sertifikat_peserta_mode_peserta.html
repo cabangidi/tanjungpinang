@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sertifikat Peserta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        body {
+            background-color: #1e293b;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .toolbar-cetak {
+            width: 100%;
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .wrapper-scroll {
+            width: 100%;
+            overflow-x: auto;
+            padding: 24px 12px;
+            display: flex;
+            justify-content: center;
+        }
+        /* Kanvas Presisi Kertas A4 Landscape (297mm x 210mm) */
+        .kanvas-sertifikat {
+            position: relative;
+            width: 297mm;
+            height: 210mm;
+            min-width: 297mm;
+            min-height: 210mm;
+            background-color: #ffffff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        .bg-template {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            z-index: 1;
+        }
+        .teks-nama-peserta {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            color: #1a1a1a;
+            white-space: nowrap;
+            text-align: center;
+            z-index: 2;
+        }
+        .qr-code-sertifikat {
+            position: absolute;
+            transform: translate(-50%, 0);
+            width: 24mm;
+            height: 24mm;
+            z-index: 2;
+        }
+
+        /* Pengaturan Khusus Saat Dicetak / Disimpan sebagai PDF */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        @media print {
+            body {
+                background: none;
+            }
+            .toolbar-cetak {
+                display: none !important;
+            }
+            .wrapper-scroll {
+                padding: 0;
+                overflow: visible;
+            }
+            .kanvas-sertifikat {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bar Navigasi Atas (Otomatis hilang saat di-Print / Save as PDF) -->
+    <div class="toolbar-cetak" id="toolbarCetak">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-award-fill text-warning fs-5"></i>
+            <span class="fw-bold small" id="judulHeaderToolbar">Verifikasi & Cetak Sertifikat Peserta</span>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-success fw-bold px-3 rounded-pill shadow-sm d-none" id="btnCetakPdf" onclick="window.print()">
+                <i class="bi bi-printer-fill me-1"></i> Cetak / Simpan PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Area Status Loading / Error -->
+    <div id="statusContainer" class="container my-5 text-center text-white">
+        <div class="spinner-border text-warning mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+        <h5 class="fw-normal">Memvalidasi data peserta dari server...</h5>
+    </div>
+
+    <!-- Kanvas Sertifikat A4 Landscape -->
+    <div class="wrapper-scroll d-none" id="areaSertifikat">
+        <div class="kanvas-sertifikat" id="kanvasA4">
+            <img id="imgTemplateSertifikat" class="bg-template" src="" alt="Template Sertifikat">
+            <div id="elNamaPeserta" class="teks-nama-peserta"></div>
+            <img id="elQrCode" class="qr-code-sertifikat" src="" alt="QR Verifikasi">
+        </div>
+    </div>
+
+    <script type="module">
+        import { APP_CONFIG } from './config.js';
+        const endpoint = (APP_CONFIG?.API_URL || '').replace(/\/*$/, '');
+        const appsScriptUrl = "https://script.google.com/macros/s/AKfycbwD8hahS-bTVh7j1VN7YDepP3kN8DrQPf5vd4SqSxQT09YTNM3zydQGulNvXY8n3MPx/exec";
+
+        function tampilkanError(judul, pesan) {
+            document.getElementById("statusContainer").innerHTML = `
+                <div class="mx-auto p-4 rounded-4 shadow" style="max-width: 520px; background: #f8d7da; color: #842029; border: 1px solid #f5c2c7;">
+                    <h4 class="fw-bold mb-2"><i class="bi bi-x-octagon-fill me-1"></i> ${judul}</h4>
+                    <p class="mb-0 small">${pesan}</p>
+                </div>
+            `;
+        }
+
+        async function muatSertifikatPeserta() {
+            const params      = new URLSearchParams(window.location.search);
+            const idBaksos    = parseInt(params.get("id") || "0", 10);
+            const namaPeserta = (params.get("nama") || "").trim();
+            const idUser      = parseInt(params.get("iduser") || "0", 10);
+
+            if (!namaPeserta || idUser <= 0 || idBaksos <= 0) {
+                tampilkanError("Parameter Tidak Sah", "Parameter data sertifikat tidak lengkap atau tidak sah!");
+                return;
+            }
+
+            try {
+                // 1. Ambil konfigurasi koordinat sertifikat & spreadsheet_id_peserta dari MySQL
+                const resDb = await fetch(`${endpoint}/proses.php?aksi=get_detail_baksos_sertifikat&id=${idBaksos}`);
+                const dataDb = await resDb.json();
+
+                if (dataDb.status !== "success" || !dataDb.data || !dataDb.data.spreadsheet_id_peserta) {
+                    tampilkanError("Data Tidak Ditemukan", dataDb.message || "Data kegiatan atau tautan spreadsheet tidak ditemukan!");
+                    return;
+                }
+
+                const baksos = dataDb.data;
+
+                // 2. Validasi keabsahan peserta ke Google Apps Script
+                const urlValidasi = `${appsScriptUrl}?kode=${encodeURIComponent(baksos.spreadsheet_id_peserta)}&nama=${encodeURIComponent(namaPeserta)}&iduser=${idUser}`;
+                const resGas  = await fetch(urlValidasi, { credentials: "omit" });
+                const dataGas = await resGas.json();
+
+                if (dataGas.status !== "success" || !dataGas.data?.[0]?.nama) {
+                    tampilkanError("Akses Sertifikat Ditolak", dataGas.message || "Verifikasi data peserta gagal.");
+                    return;
+                }
+
+                const namaFinal = dataGas.data[0].nama;
+                document.title = `Sertifikat_${namaFinal.replace(/\s+/g, '_')}`;
+
+                // 3. Konversi koordinat persentase (skala 10000) ke milimeter A4 Landscape (297mm x 210mm)
+                const lebarA4  = 297;
+                const tinggiA4 = 210;
+
+                const rawX        = parseInt(baksos.cert_x || 0, 10);
+                const rawY        = parseInt(baksos.cert_y || 0, 10);
+                const rawFontSize = parseInt(baksos.cert_font_size || 0, 10);
+                const rawQrX      = parseInt(baksos.cert_qr_x || 0, 10);
+                const rawQrY      = parseInt(baksos.cert_qr_y || 0, 10);
+
+                const mmX   = rawX > 0 ? (rawX / 10000) * lebarA4 : 148.5;
+                const mmY   = rawY > 0 ? ((rawY / 10000) * tinggiA4) + 5 : 105;
+                const mmQrX = rawQrX > 0 ? (rawQrX / 10000) * lebarA4 : 148.5;
+                const mmQrY = rawQrY > 0 ? (rawQrY / 10000) * tinggiA4 : 160;
+                const fontPt = rawFontSize > 0 ? Math.round(rawFontSize * 0.75) : 20;
+
+                // 4. Terapkan gambar template, teks nama, posisi koordinat, dan QR Code
+                const imgTemplate = document.getElementById("imgTemplateSertifikat");
+                imgTemplate.src = `https://lh3.googleusercontent.com/d/${baksos.image}`;
+
+                const elNama = document.getElementById("elNamaPeserta");
+                elNama.textContent    = namaFinal;
+                elNama.style.left     = `${mmX}mm`;
+                elNama.style.top      = `${mmY}mm`;
+                elNama.style.fontSize = `${fontPt}pt`;
+
+                // Bangun URL verifikasi dengan skema https:// secara eksplisit agar 100% terbaca sebagai URL oleh kamera HP
+const urlVerifikasiObj = new URL(window.location.origin + window.location.pathname);
+urlVerifikasiObj.searchParams.set("id", idBaksos);
+urlVerifikasiObj.searchParams.set("nama", namaFinal);
+urlVerifikasiObj.searchParams.set("iduser", idUser);
+                
+const linkVerifikasi = urlVerifikasiObj.toString().replaceAll('&','%26');
+
+const elQr = document.getElementById("elQrCode");
+elQr.src        = `https://idi-batam.com/account/seminar/qrcode/php/qr_img.php?d=${encodeURIComponent(linkVerifikasi)}`;
+elQr.style.left = `${mmQrX}mm`;
+elQr.style.top  = `${mmQrY}mm`;
+
+
+                // 5. Tampilkan sertifikat & tombol cetak
+                document.getElementById("statusContainer").classList.add("d-none");
+                document.getElementById("areaSertifikat").classList.remove("d-none");
+                document.getElementById("btnCetakPdf").classList.remove("d-none");
+
+            } catch (err) {
+                console.error(err);
+                tampilkanError("Gangguan Koneksi", "Gagal terhubung dengan server validasi atau Google Sheets.");
+            }
+        }
+
+        muatSertifikatPeserta();
+    </script>
+</body>
+</html>
