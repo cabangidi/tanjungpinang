@@ -75,12 +75,15 @@
             z-index: 2;
         }
         .qr-code-sertifikat {
-            position: absolute;
-            transform: translate(-50%, 0);
-            width: 24mm;
-            height: 24mm;
-            z-index: 2;
-        }
+    position: absolute;
+    transform: translate(-50%, 0);
+    width: 24mm;
+    height: 24mm;
+    padding: 1.5mm;               /* Ruang tepi putih (quiet zone) di sekeliling QR */
+    background-color: #ffffff;  /* Latar belakang putih solid agar kontras dengan desain sertifikat */
+    border-radius: 2mm;         /* Sudut sedikit membulat agar lebih rapi */
+    z-index: 2;
+}
 
         /* Pengaturan Khusus Saat Dicetak / Disimpan sebagai PDF */
         @page {
@@ -211,7 +214,6 @@
                 elNama.style.top      = `${mmY}mm`;
                 elNama.style.fontSize = `${fontPt}pt`;
 
-                // Bangun URL verifikasi dengan skema https:// secara eksplisit agar 100% terbaca sebagai URL oleh kamera HP
 const urlVerifikasiObj = new URL(window.location.origin + window.location.pathname);
 urlVerifikasiObj.searchParams.set("id", idBaksos);
 urlVerifikasiObj.searchParams.set("nama", namaFinal);
@@ -225,8 +227,8 @@ elQr.style.left = `${mmQrX}mm`;
 elQr.style.top  = `${mmQrY}mm`;
 new QRCode(elQr, {
     text: linkVerifikasi,
-    width: 100,
-    height: 100,
+    width: 80,
+    height: 80,
     colorDark: "#000000",
     colorLight: "#ffffff",
     correctLevel: QRCode.CorrectLevel.L
