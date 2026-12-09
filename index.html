@@ -674,6 +674,8 @@ fetch('url.txt')
         document.head.appendChild(targetScript2);
         document.head.appendChild(targetScript3);
 		
+        console.log(`Script 1 dimuat dari: ${targetScript1.src}`);
+        console.log(`Script 2 dimuat dari: ${targetScript2.src}`);
     })
     .catch(error => console.error('Gagal memuat URL:', error));
      
