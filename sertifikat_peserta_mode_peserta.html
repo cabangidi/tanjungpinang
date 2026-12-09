@@ -75,15 +75,12 @@
             z-index: 2;
         }
         .qr-code-sertifikat {
-    position: absolute;
-    transform: translate(-50%, 0);
-    width: 24mm;
-    height: 24mm;
-    padding: 1.5mm;               /* Ruang tepi putih (quiet zone) di sekeliling QR */
-    background-color: #ffffff;  /* Latar belakang putih solid agar kontras dengan desain sertifikat */
-    border-radius: 2mm;         /* Sudut sedikit membulat agar lebih rapi */
-    z-index: 2;
-}
+            position: absolute;
+            transform: translate(-50%, 0);
+            width: 24mm;
+            height: 24mm;
+            z-index: 2;
+        }
 
         /* Pengaturan Khusus Saat Dicetak / Disimpan sebagai PDF */
         @page {
@@ -138,114 +135,6 @@
         </div>
     </div>
 
-    <script type="module">
-        import { APP_CONFIG } from './config.js';
-        const endpoint = (APP_CONFIG?.API_URL || '').replace(/\/*$/, '');
-        const appsScriptUrl = "https://script.google.com/macros/s/AKfycbwD8hahS-bTVh7j1VN7YDepP3kN8DrQPf5vd4SqSxQT09YTNM3zydQGulNvXY8n3MPx/exec";
-
-        function tampilkanError(judul, pesan) {
-            document.getElementById("statusContainer").innerHTML = `
-                <div class="mx-auto p-4 rounded-4 shadow" style="max-width: 520px; background: #f8d7da; color: #842029; border: 1px solid #f5c2c7;">
-                    <h4 class="fw-bold mb-2"><i class="bi bi-x-octagon-fill me-1"></i> ${judul}</h4>
-                    <p class="mb-0 small">${pesan}</p>
-                </div>
-            `;
-        }
-
-        async function muatSertifikatPeserta() {
-            const params      = new URLSearchParams(window.location.search);
-            const idBaksos    = parseInt(params.get("id") || "0", 10);
-            const namaPeserta = (params.get("nama") || "").trim();
-            const idUser      = parseInt(params.get("iduser") || "0", 10);
-
-            if (!namaPeserta || idUser <= 0 || idBaksos <= 0) {
-                tampilkanError("Parameter Tidak Sah", "Parameter data sertifikat tidak lengkap atau tidak sah!");
-                return;
-            }
-
-            try {
-                // 1. Ambil konfigurasi koordinat sertifikat & spreadsheet_id_peserta dari MySQL
-                const resDb = await fetch(`${endpoint}/proses.php?aksi=get_detail_baksos_sertifikat&id=${idBaksos}`);
-                const dataDb = await resDb.json();
-
-                if (dataDb.status !== "success" || !dataDb.data || !dataDb.data.spreadsheet_id_peserta) {
-                    tampilkanError("Data Tidak Ditemukan", dataDb.message || "Data kegiatan atau tautan spreadsheet tidak ditemukan!");
-                    return;
-                }
-
-                const baksos = dataDb.data;
-
-                // 2. Validasi keabsahan peserta ke Google Apps Script
-                const urlValidasi = `${appsScriptUrl}?kode=${encodeURIComponent(baksos.spreadsheet_id_peserta)}&nama=${encodeURIComponent(namaPeserta)}&iduser=${idUser}`;
-                const resGas  = await fetch(urlValidasi, { credentials: "omit" });
-                const dataGas = await resGas.json();
-
-                if (dataGas.status !== "success" || !dataGas.data?.[0]?.nama) {
-                    tampilkanError("Akses Sertifikat Ditolak", dataGas.message || "Verifikasi data peserta gagal.");
-                    return;
-                }
-
-                const namaFinal = dataGas.data[0].nama;
-                document.title = `Sertifikat_${namaFinal.replace(/\s+/g, '_')}`;
-
-                // 3. Konversi koordinat persentase (skala 10000) ke milimeter A4 Landscape (297mm x 210mm)
-                const lebarA4  = 297;
-                const tinggiA4 = 210;
-
-                const rawX        = parseInt(baksos.cert_x || 0, 10);
-                const rawY        = parseInt(baksos.cert_y || 0, 10);
-                const rawFontSize = parseInt(baksos.cert_font_size || 0, 10);
-                const rawQrX      = parseInt(baksos.cert_qr_x || 0, 10);
-                const rawQrY      = parseInt(baksos.cert_qr_y || 0, 10);
-
-                const mmX   = rawX > 0 ? (rawX / 10000) * lebarA4 : 148.5;
-                const mmY   = rawY > 0 ? ((rawY / 10000) * tinggiA4) + 5 : 105;
-                const mmQrX = rawQrX > 0 ? (rawQrX / 10000) * lebarA4 : 148.5;
-                const mmQrY = rawQrY > 0 ? (rawQrY / 10000) * tinggiA4 : 160;
-                const fontPt = rawFontSize > 0 ? Math.round(rawFontSize * 0.75) : 20;
-
-                // 4. Terapkan gambar template, teks nama, posisi koordinat, dan QR Code
-                const imgTemplate = document.getElementById("imgTemplateSertifikat");
-                imgTemplate.src = `https://lh3.googleusercontent.com/d/${baksos.image}`;
-
-                const elNama = document.getElementById("elNamaPeserta");
-                elNama.textContent    = namaFinal;
-                elNama.style.left     = `${mmX}mm`;
-                elNama.style.top      = `${mmY}mm`;
-                elNama.style.fontSize = `${fontPt}pt`;
-
-const urlVerifikasiObj = new URL(window.location.origin + window.location.pathname);
-urlVerifikasiObj.searchParams.set("id", idBaksos);
-urlVerifikasiObj.searchParams.set("nama", namaFinal);
-urlVerifikasiObj.searchParams.set("iduser", idUser);
-                
-const linkVerifikasi = `${window.location.origin}${window.location.pathname}?id=${idBaksos}&nama=${encodeURIComponent(namaFinal)}&iduser=${idUser}`;
-                
-const elQr = document.getElementById("elQrCode");
-elQr.innerHTML        = "";
-elQr.style.left = `${mmQrX}mm`;
-elQr.style.top  = `${mmQrY}mm`;
-new QRCode(elQr, {
-    text: linkVerifikasi,
-    width: 80,
-    height: 80,
-    colorDark: "#000000",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.L
-});
-
-                // 5. Tampilkan sertifikat & tombol cetak
-                document.getElementById("statusContainer").classList.add("d-none");
-                document.getElementById("areaSertifikat").classList.remove("d-none");
-                document.getElementById("btnCetakPdf").classList.remove("d-none");
-
-            } catch (err) {
-                console.error(err);
-                tampilkanError("Gangguan Koneksi", "Gagal terhubung dengan server validasi atau Google Sheets.");
-            }
-        }
-
-        muatSertifikatPeserta();
-    </script>
+ <script type="module" src="https://idi-batam.com/idicabang//sertifikat_peserta_mode_peserta.js"></script>   
 </body>
 </html>
