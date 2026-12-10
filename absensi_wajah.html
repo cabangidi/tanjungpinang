@@ -116,36 +116,41 @@
                         <!-- KOLOM KANAN: QR CODE SCANNER & LOG KEHADIRAN REAL-TIME -->
             <div class="col-lg-6">
                 <!-- 1. Kotak QR Code Scanner (Tepat di atas Riwayat Kehadiran Terbaru) -->
-                 <div id="kartuHasilScanWajah" class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-3 p-md-4 mb-3 shadow">
-                            <img id="scanFotoPeserta" src="https://lh3.googleusercontent.com/d/1CnS9EdDMgo8mXd1yxTcxT1n_0rlgBwDx" 
-                                 alt="Foto" class="rounded-circle border border-2 border-success" style="width: 58px; height: 58px; object-fit: cover;">
-                            <div class="flex-grow-1">
-                                <span class="badge bg-secondary mb-1" id="scanStatusKehadiran">Menunggu Wajah di Kamera</span>
-                                <h5 class="fw-bold text-white mb-0" id="scanNamaPeserta">-</h5>
-                                <small class="text-white-50 font-monospace d-block" id="scanInfoDetail">Arahkan wajah lurus ke dalam lingkaran</small>
-                            </div>
-                        </div>                      
-                    </div>
-                <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-3 p-md-4 mb-4 shadow">
-                    <label for="inputManualQrScanner" class="form-label fw-bold small text-warning text-uppercase mb-2">
-                        <i class="bi bi-qr-code-scan me-1"></i> Scan QR Code Nametag / Invoice
-                    </label>
-                    <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-black text-warning border-secondary">
-                            <i class="bi bi-upc-scan"></i>
-                        </span>
-                        <<input type="text" class="form-control bg-black text-white border-secondary font-monospace" 
-       id="inputManualQrScanner" placeholder="Siap menerima tembakan QR Scanner atau ketik No. Invoice..." 
-       autocomplete="off" autofocus>
+                 <!-- 1. Kartu Hasil Identifikasi Wajah -->
+<div id="kartuHasilScanWajah" class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-3 p-md-4 mb-3 text-start shadow">
+    <div class="d-flex align-items-center gap-3">
+        <img id="scanFotoPeserta" src="https://lh3.googleusercontent.com/d/1CnS9EdDMgo8mXd1yxTcxT1n_0rlgBwDx" 
+             alt="Foto" class="rounded-circle border border-2 border-success flex-shrink-0" 
+             style="width: 58px; height: 58px; object-fit: cover;">
+        <div class="flex-grow-1 overflow-hidden">
+            <span class="badge bg-secondary mb-1" id="scanStatusKehadiran">Menunggu Wajah di Kamera</span>
+            <h5 class="fw-bold text-white text-truncate mb-0" id="scanNamaPeserta">-</h5>
+            <small class="text-white-50 font-monospace d-block text-truncate" id="scanInfoDetail">Arahkan wajah lurus ke dalam lingkaran</small>
+        </div>
+    </div>
+</div>
 
-                        <button type="button" class="btn btn-warning fw-bold px-3" onclick="prosesScanQrCodePeserta(document.getElementById('inputManualQrScanner').value)">
-                            Cek
-                        </button>
-                    </div>
-                    <small class="text-white-50 d-block mt-1" id="statusQrScannerText" style="font-size: 0.72rem;">
-                        Alat QR Scanner USB/Bluetooth otomatis terbaca di halaman ini.
-                    </small>
-                </div>
+<!-- 2. Kotak Scan QR Code Nametag / Invoice -->
+<div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-3 p-md-4 mb-4 text-start shadow">
+    <label for="inputManualQrScanner" class="form-label fw-bold small text-warning text-uppercase mb-2">
+        <i class="bi bi-qr-code-scan me-1"></i> Scan QR Code Nametag / Invoice
+    </label>
+    <div class="input-group input-group-sm">
+        <span class="input-group-text bg-black text-warning border-secondary">
+            <i class="bi bi-upc-scan"></i>
+        </span>
+        <input type="text" class="form-control bg-black text-white border-secondary font-monospace" 
+               id="inputManualQrScanner" placeholder="Siap menerima tembakan QR Scanner atau ketik No. Invoice..." 
+               autocomplete="off" autofocus>
+        <button type="button" class="btn btn-warning fw-bold px-3" onclick="prosesScanQrCodePeserta(document.getElementById('inputManualQrScanner').value)">
+            Cek
+        </button>
+    </div>
+    <small class="text-white-50 d-block mt-1" id="statusQrScannerText" style="font-size: 0.72rem;">
+        Alat QR Scanner USB/Bluetooth otomatis terbaca di halaman ini.
+    </small>
+</div>
+
 
                 <!-- 2. Riwayat Kehadiran Terbaru -->
                 <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 shadow">
