@@ -139,8 +139,10 @@
                         <span class="input-group-text bg-black text-warning border-secondary">
                             <i class="bi bi-upc-scan"></i>
                         </span>
-                        <input type="text" class="form-control bg-black text-white border-secondary font-monospace" 
-                               id="inputManualQrScanner" placeholder="Siap menerima tembakan QR Scanner atau ketik No. Invoice..." autocomplete="off">
+                        <<input type="text" class="form-control bg-black text-white border-secondary font-monospace" 
+       id="inputManualQrScanner" placeholder="Siap menerima tembakan QR Scanner atau ketik No. Invoice..." 
+       autocomplete="off" autofocus>
+
                         <button type="button" class="btn btn-warning fw-bold px-3" onclick="prosesScanQrCodePeserta(document.getElementById('inputManualQrScanner').value)">
                             Cek
                         </button>
