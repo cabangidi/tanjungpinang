@@ -76,7 +76,7 @@
                         </div>
                     </div>
 
-                    <!-- 2. Unggah Foto Peserta -->
+                    <!-- 2. Unggah Foto Peserta 
                     <div class="mb-4">
                         <label for="ntInputFoto" class="form-label fw-bold small text-uppercase text-secondary">
                             2. Unggah Foto Peserta (Format Kotak / Square)
@@ -86,6 +86,44 @@
                             Geser posisi foto langsung pada layar pratinjau di sebelah kanan.
                         </small>
                     </div>
+-->
+                    <!-- 2. Pengambilan Foto Kamera & Pengenalan Wajah Biometrik -->
+<div class="mb-4">
+    <label class="form-label fw-bold small text-uppercase text-secondary">
+        2. Ambil Foto Wajah (Kamera & Biometrik Absensi) *
+    </label>
+
+    <div class="p-3 bg-light rounded-4 border text-center">
+        <!-- Status Model AI Pengenalan Wajah -->
+        <div id="ntFaceStatusBadge" class="badge bg-secondary-subtle text-secondary mb-2 px-3 py-1 rounded-pill">
+            <i class="bi bi-cpu me-1"></i> Menyiapkan sensor pengenalan wajah...
+        </div>
+
+        <!-- Kotak Video Kamera (Rasio 1:1 Square) -->
+        <div id="ntCameraWrapper" class="position-relative mx-auto mb-3 d-none" style="width: 240px; height: 240px; border-radius: 16px; overflow: hidden; border: 3px solid #059669; background: #000;">
+            <video id="ntVideoKamera" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);"></video>
+            <!-- Panduan Oval Wajah -->
+            <div class="position-absolute top-50 start-50 translate-middle border border-2 border-warning border-opacity-75 rounded-circle" style="width: 155px; height: 185px; pointer-events: none;"></div>
+        </div>
+
+        <!-- Tombol Kontrol Kamera -->
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-primary fw-bold rounded-pill px-3" id="btnBukaKameraNt" disabled onclick="mulaiKameraNametag()">
+                <i class="bi bi-camera-video-fill me-1"></i> Nyalakan Kamera
+            </button>
+            <button type="button" class="btn btn-sm btn-success fw-bold rounded-pill px-3 d-none" id="btnJepretWajahNt" onclick="jepretDanDeteksiWajah()">
+                <i class="bi bi-camera-fill me-1"></i> Ambil Foto & Rekam Wajah
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 d-none" id="btnTutupKameraNt" onclick="hentikanKameraNametag()">
+                Tutup Kamera
+            </button>
+        </div>
+
+        <small class="text-muted d-block mt-2" id="ntFaceDetailText" style="font-size: 0.72rem;">
+            Pastikan wajah menghadap lurus ke kamera dengan pencahayaan cukup.
+        </small>
+    </div>
+</div>
 
                     <!-- 3. Atur Ukuran / Pembesaran Foto (Zoom) -->
                     <div class="mb-4">
